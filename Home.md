@@ -7,6 +7,6 @@ There is an interface provided called JSONAble, which JSONUtil knows to use for 
 
 Configuration options are in JSONConfig, which is an optional configuration object to control validation and encoding options.
 
-Defaults for configuration options can also be modified.  Keep in mind that that will affect the defaults for the entire class loader.
+Defaults for configuration options can also be modified.  Keep in mind that doing so will affect the defaults for the entire class loader.
 
 Error messages in exceptions and log messages are internationalized, though the only localizations available are currently English (default) and Spanish.  If you would like to submit other localizations or correct my Spanish, please submit an issue for this project in GitHub.
