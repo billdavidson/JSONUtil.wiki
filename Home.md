@@ -17,5 +17,5 @@ Error messages in exceptions and log messages are internationalized, though the 
     Map<String,Object> myData = new LinkedHashMap<>();
     myData.put("x", x);
     myData.put("bundle", ResourceBundle.getBundle("some.bundle.name");
-    myData.put("status", success);
+    myData.put("status", "success");
     String jsonStr = JSONUtil.toJSON(myData);
