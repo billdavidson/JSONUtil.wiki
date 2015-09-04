@@ -10,3 +10,12 @@ Configuration options are in JSONConfig, which is an optional configuration obje
 Defaults for configuration options can also be modified.  Keep in mind that doing so will affect the defaults for the entire class loader.
 
 Error messages in exceptions and log messages are internationalized, though the only localizations available are currently English (default) and Spanish.  If you would like to submit other localizations or correct my Spanish, please submit an [issue](https://github.com/billdavidson/JSONUtil/issues) for this project.
+
+===== Basic Usage:
+
+    Integer x = 5;
+    Map<String,Object> myData = new LinkedHashMap<>();
+    myData.put("x", x);
+    myData.put("bundle", ResourceBundle.getBundle("some.bundle.name");
+    myData.put("status", success);
+    String jsonStr = JSONUtil.toJSON(myData);
