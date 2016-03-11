@@ -1,5 +1,5 @@
 #### Getting Started
-You will need to have Apache Commons Logging in your final runtime classpath.  For building and testing, it is included as a Maven dependency in the pom.xml as well as some other dependencies for JUnit testing.  If you are using Maven, see the pom.xml for how this is done.
+You will need to have Apache Commons Logging in your final runtime classpath.  For building and testing, it is included as a Maven dependency in the pom.xml as well as some other dependencies for JUnit testing.  If you are using Maven, see the pom.xml for how this is done.  See the [Maven Central Repository](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22org.kopitubruk.util%22%20AND%20a%3A%22JSONUtil%22) page for the release that you want for XML to add to your pom.xml to include JSONUtil as a dependency.
 
 The API page in the Javadoc for the JSONUtil class will tell you most of what you need to know.  You send top level objects such as Maps to a static toJSON method and it returns a JSON string or writes JSON to a Writer.
 
