@@ -3,7 +3,7 @@ You will need to have [Apache Commons Logging](http://commons.apache.org/proper/
 
 If you are not using Maven or a similar tool that uses dependencies for libraries, then download the library jar file for the release you are using and place the file in your application's classpath.
 
-The API page in the Javadoc for the JSONUtil class will tell you most of what you need to know.  You send top level objects such as Maps to a static toJSON method and it returns a JSON string or writes JSON to an object that implements the java.io.Writer interface.
+The API page in the Javadoc for the JSONUtil class will tell you most of what you need to know.  You send top level objects such as Maps to a static toJSON method and it returns a JSON string or writes JSON to an object that extends the java.io.Writer abstract class.
 
 There is an interface provided called JSONAble, which JSONUtil knows to use for objects that generate their own JSON.
 
