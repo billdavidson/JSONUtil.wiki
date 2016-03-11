@@ -1,13 +1,13 @@
 #### Getting Started
-You will need to have Apache Commons Logging in your final runtime classpath.  For building and testing, it is included as a Maven dependency as well as some other dependencies for JUnit testing.
+You will need to have Apache Commons Logging in your final runtime classpath.  For building and testing, it is included as a Maven dependency in the pom.xml as well as some other dependencies for JUnit testing.  If you are using Maven, see the pom.xml for how this is done.
 
-The API page in the Javadoc for JSONUtil will tell you most of what you need to know.  You send top level objects such as Maps to a static toJSON method and it returns a JSON string or writes JSON to a Writer.
+The API page in the Javadoc for the JSONUtil class will tell you most of what you need to know.  You send top level objects such as Maps to a static toJSON method and it returns a JSON string or writes JSON to a Writer.
 
 There is an interface provided called JSONAble, which JSONUtil knows to use for objects that generate their own JSON.
 
 Configuration options are in JSONConfig, which is an optional configuration object to control validation and encoding options.
 
-Defaults for configuration options can also be modified.  Keep in mind that doing so will affect the defaults for the entire class loader.
+Defaults for configuration options can also be modified.  Keep in mind that doing so will affect the defaults for all JSONConfig objects created the same class loader, including those created by the JSONUtil.toJSON(...) methods that don't take a JSONConfig as an argument.
 
 The JSONParser class will parse JSON data.  It converts Javascript objects to LinkedHashMap's with the property names being the keys.  It converts Javascript arrays to ArrayList's.  It is more permissive in the data that it accepts than the JSON standard. It allows Javascript strings with either type of quote.  It allows unquoted identifiers. It allows full Javascript numbers. It also allows ECMAScript 6 style code point escapes.
 
