@@ -5,7 +5,7 @@ If you are using Maven, see the pom.xml for how this is done.  See the [Maven Ce
 
 If you are not using Maven, then you will have to download the jar file for the library and place it in your runtime classpath.  The same goes for the JSONUtil jar file, which is available from the [releases](https://github.com/billdavidson/JSONUtil/releases) page.
 
-The [API page in the Javadoc](http://kopitubruk.org/JSONUtil/javadoc) for the JSONUtil class will tell you most of what you need to know.  You send top level objects such as Maps to a static toJSON method and it returns a JSON string or writes JSON to an object that extends the abstract class java.io.Writer.
+The [API page in the Javadoc](http://kopitubruk.org/JSONUtil/javadoc) for the JSONUtil class will tell you most of what you need to know.  You send top level objects such as Maps to a static toJSON method and it returns a JSON string or writes JSON to an object that you provide that extends the abstract class java.io.Writer.
 
 There is an interface provided called JSONAble, which JSONUtil knows to use for objects that generate their own JSON.
 
