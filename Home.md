@@ -11,7 +11,7 @@ Defaults for configuration options can also be modified.  Keep in mind that doin
 
 The JSONParser class will parse JSON data.  It converts Javascript objects to LinkedHashMap's with the property names being the keys.  It converts Javascript arrays to ArrayList's.  It is more permissive in the data that it accepts than the JSON standard. It allows Javascript strings with either type of quote.  It allows unquoted identifiers. It allows full Javascript numbers. It also allows ECMAScript 6 style code point escapes.
 
-Error messages in exceptions and log messages are internationalized, though the only localizations available are currently English (default) and Spanish.  If you would like to submit other localizations or correct my Spanish, please submit an [issue](https://github.com/billdavidson/JSONUtil/issues) for this project.
+Error messages in exceptions and log messages are internationalized, though the only localizations available are currently English (default) and Spanish.  If you would like to submit other localizations or correct my poor Spanish, please submit an [issue](https://github.com/billdavidson/JSONUtil/issues) for this project.
 
 ###### Basic Usage:
 
