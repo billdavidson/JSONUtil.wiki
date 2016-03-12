@@ -24,6 +24,6 @@ Error messages in exceptions and log messages are internationalized, though the 
     myData.put("status", "success");
     String jsonStr = JSONUtil.toJSON(myData);
 
-or if you prefer in a servlet to write the output directly to the ServletResponse:
+or if you prefer in a servlet to write the JSON output directly to the ServletResponse:
 
     JSONUtil.toJSON(myData, response.getWriter());
