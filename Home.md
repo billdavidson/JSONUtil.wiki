@@ -5,7 +5,7 @@ The [API page in the Javadoc](http://kopitubruk.org/JSONUtil/javadoc) for the JS
 
 There is an interface provided called JSONAble, which JSONUtil knows to use for objects that generate their own JSON.
 
-Configuration options are in JSONConfig, which is an optional configuration object to control validation and encoding options.
+Configuration options are in JSONConfig, which is an optional configuration object to control validation and encoding options.  Most of the time, most users will find that the defaults are adequate and they won't feel the need to create and pass a JSONConfig object.
 
 Defaults for configuration options can also be modified.  Keep in mind that doing so will affect the defaults for all JSONConfig objects created the same class loader, including those created by the JSONUtil.toJSON(...) methods that don't take a JSONConfig as an argument.
 
