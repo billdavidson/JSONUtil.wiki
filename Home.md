@@ -13,7 +13,7 @@ Configuration options are in JSONConfig, which is an optional configuration obje
 
 Defaults for configuration options can also be modified.  Keep in mind that doing so will affect the defaults for all JSONConfig objects created the same class loader, including those created by the JSONUtil.toJSON(...) methods that don't take a JSONConfig as an argument.
 
-If you are running in a web tier JEE container you can permanently change most of the defaults using JNDI variables.  See the JSONConfigDefaults class for more information.  Most of the defaults can also be viewed or modified via a JMX MBean client as well.
+If you are running in a JEE web tier container you can permanently change most of the defaults using JNDI variables.  See the JSONConfigDefaults class for more information.  Most of the defaults can also be viewed or modified via a JMX MBean client as well.
 
 The JSONParser class will parse JSON data.  It converts Javascript objects to LinkedHashMap's with the property names being the keys.  It converts Javascript arrays to ArrayList's.  It is more permissive in the data that it accepts than the JSON standard. It allows Javascript strings with either type of quote.  It allows unquoted identifiers. It allows full Javascript numbers. It also allows ECMAScript 6 style code point escapes.  This parser should never be used as a JSON validator due to this permissiveness.
 
