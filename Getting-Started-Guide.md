@@ -1,4 +1,3 @@
-#### Getting Started
 You will need to have [Apache Commons Logging](http://commons.apache.org/proper/commons-logging/).  For building and testing, it is included as a Maven dependency in the pom.xml as well as some other dependencies for JUnit testing.
 
 If you are using Maven, see the pom.xml for how this is done.  See the [Maven Central Repository](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22org.kopitubruk.util%22%20AND%20a%3A%22JSONUtil%22) page for the release that you want for XML to add to your pom.xml to include JSONUtil as a dependency.  The MCR also supports some other dependency based build tools such as Gradle and provides dependency configuration information for those as well.
