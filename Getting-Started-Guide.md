@@ -2,7 +2,7 @@ You will need to have [Apache Commons Logging](http://commons.apache.org/proper/
 
 If you are using Maven, see the pom.xml for how this is done.  See the [Maven Central Repository](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22org.kopitubruk.util%22%20AND%20a%3A%22JSONUtil%22) page for the release that you want for XML to add to your pom.xml to include JSONUtil as a dependency.  The MCR also supports some other dependency based build tools such as Gradle and provides dependency configuration information for those as well.
 
-If you are not using Maven, then you will have to download the jar file for the library and place it in your runtime classpath.  The same goes for the JSONUtil jar file, which is available from the [releases](https://github.com/billdavidson/JSONUtil/releases) page.
+If you are not using Maven or another tool that downloads dependencies automatically, then you will have to download the jar file for the library and place it in your runtime classpath.  The same goes for the JSONUtil jar file, which is available from the [releases](https://github.com/billdavidson/JSONUtil/releases) page.
 
 The [API page in the Javadoc](http://kopitubruk.org/JSONUtil/javadoc) for the JSONUtil class will tell you most of what you need to know.  You send top level objects such as Maps to a static toJSON method and it returns a JSON string or writes JSON to an object that you provide that extends the abstract class java.io.Writer.
 
