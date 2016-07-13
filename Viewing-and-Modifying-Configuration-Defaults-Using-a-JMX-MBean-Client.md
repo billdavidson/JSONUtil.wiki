@@ -1,0 +1,28 @@
+There are a few MBean clients available.  I prefer jvisualvm which is packaged with the standard JDK from Oracle.  Some people prefer jconsole which is also packaged with the standard JDK.  There are others from other sources.  Some clients (like jvisualvm) require you to load a plugin in order to support MBeans.  You'll need to do that before you can access the MBeans with it.
+
+Since MBeans can expose serious security risks, web tier containers provide authentication schemes which you have to get past before you can access the MBean server on remote systems.  See your server software's documentation for how to do set that up and use it.
+
+Once you're connected and open the tab/page for MBeans, JSONUtil's defaults can be viewed and modified by navigating to org.kopitubruk.util.json.JSONConfigDefaults.  From there you can select properties to view or modify or operations to run.
+
+You should set up a ServletContextListener for your webapp in order to remove the MBean when your application is removed or reloaded within the web server.  Otherwise the MBean sticks around which not only wastes memory but prevents the new one from being loaded when you reload the webapp.  Here's an example called "AppCleanUp"
+
+    package org.myDomain.web.app;
+
+    import javax.servlet.ServletContextListener;
+    import org.kopitubruk.util.json.JSONConfigDefaults;
+
+    public class AppCleanUp implements ServletContextListener
+    {
+        public void contextDestroyed( ServletContextEvent sce )
+        {
+            JSONConfigDefaults.clearMBean();
+        }
+    }
+
+Then in the web.xml for your webapp, you should add the following:
+
+    <listener>
+        <listener-class>org.myDomain.web.app.AppCleanUp</listener-class>
+    </listener>
+
+When your web tier container unloads your webapp, it will call the contextDestroyed method and that will remove the JSONConfigDefaults MBean from your server.
