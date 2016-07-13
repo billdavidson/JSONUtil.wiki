@@ -1,6 +1,6 @@
 There are a few MBean clients available.  I prefer jvisualvm which is packaged with the standard JDK from Oracle.  Some people prefer jconsole which is also packaged with the standard JDK.  There are others from other sources.  Some clients (like jvisualvm) require you to load a plugin in order to support MBeans.  You'll need to do that before you can access the MBeans with it.
 
-Since MBeans can expose serious security risks, web tier containers provide authentication schemes which you have to get past before you can access the MBean server on remote systems.  See your server software's documentation for how to do set that up and use it.
+Since MBeans can expose serious security risks, web tier containers provide authentication schemes which you have to get past before you can access the MBean server on remote systems.  See your server software's documentation for how to set that up and use it.
 
 Once you're connected and open the tab/page for MBeans, JSONUtil's defaults can be viewed and modified by navigating to org.kopitubruk.util.json.JSONConfigDefaults.  From there you can select properties to view or modify or operations to run.
 
