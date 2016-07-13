@@ -1,6 +1,6 @@
 JSONUtil has a number of configuration options available by passing a JSONConfig object to the toJSON() methods but setting these every time when you want the same behavior every time can be annoying and tedious.  JSONConfig objects are not thread safe so they should not be shared among threads.  If you always want the same defaults that are not the same as the original defaults, you can change most of the defaults using JNDI provided you have a JNDI server.  All JEE Web Tier containers that I am aware of provide a JNDI server for the webapps that they are running.  This example is for Tomcat.
 
-Tomcat lets you set JNDI properties within its configuration directory $CATALINA_BASE/conf/Catalina/ under that directory you should create a directory with the host name from your server.xml file ("myHost" in this example) and in that directory you should create an XML file with the same name as you webapp (MyApp in this example):
+Tomcat lets you set JNDI properties within its configuration directory $CATALINA_BASE/conf/Catalina.  Under that directory you should create a directory with the host name from your server.xml file ("myHost" in this example) and in that directory you should create an XML file with the same name as you webapp (MyApp in this example):
 
 $CATALINA_BASE/conf/Catalina/myHost/MyApp.xml
 
