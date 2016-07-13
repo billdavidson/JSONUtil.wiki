@@ -4,7 +4,7 @@ Tomcat lets you set JNDI properties within its configuration directory $CATALINA
 
 $CATALINA_BASE/conf/Catalina/myHost/MyApp.xml
 
-In that file you should put a Context tag.  Within that tag you should create Environment tags which contain the properties that you want to change and the values that you want to change them to.  This example disables property name validation and enables full JSON identifier code points.  It also sets the default locale to Spanish and disables logging.
+In that file you should put a Context tag for your app.  Within that tag you should create Environment tags which contain the properties that you want to change and the values that you want to change them to.  This example disables property name validation and enables full JSON identifier code points.  It also sets the default locale to Spanish and disables logging.
 
     <Context path="/MyApp">
        <Environment name="org/kopitubruk/util/json/validatePropertyNames" type="java.lang.Boolean" value="false" override="false" />
