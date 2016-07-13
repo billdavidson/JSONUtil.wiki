@@ -1,3 +1,3 @@
 [Getting Started Guide](https://github.com/billdavidson/JSONUtil/wiki/Getting-Started-Guide)
 
-[JNDI](https://github.com/billdavidson/JSONUtil/wiki/Setting-Configuration-Defaults-Using-JNDI)
+[Setting Configuration Defaults Using JNDI](https://github.com/billdavidson/JSONUtil/wiki/Setting-Configuration-Defaults-Using-JNDI)
