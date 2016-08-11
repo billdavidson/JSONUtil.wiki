@@ -17,7 +17,7 @@ This still gives you less control over your JSON output than using Maps or JSONA
 ### Selective Reflection Example
     MyObj someObj = new MyObj(p1, p2, p3);
     JSONConfig cfg = new JSONConfig();
-    cfg.addReflectClass(someObj);
+    cfg.addReflectClass(MyObj.class);
     String json = JSONUtil.toJSON(someObj, cfg);
 
 ### Global Reflection Example
