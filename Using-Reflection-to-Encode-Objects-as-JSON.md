@@ -2,7 +2,7 @@ As of the upcoming 1.9 release, JSONUtil will no longer require you to put objec
 
 There are two ways to enable reflection: selective and global.
 
-Selective reflection only operates on those classes which you explicitly choose.  You do this by adding classes to your JSONConfig object via JSONConfig.addReflectClass(Object) or JSONConfig.addReflectClasses(Collection).  These methods are also available in JSONConfigDefaults so that you can have them reflected by default (even when you don't use an explicit JSONConfig object).  You can send java.lang.Class objects to these methods or you can send other objects and the necessary java.lang.Class object will be inferred from them.
+Selective reflection only operates on those classes which you explicitly choose.  You do this by adding classes to your JSONConfig object via JSONConfig.addReflectClass(Object) or JSONConfig.addReflectClasses(Collection).  These methods are also available in JSONConfigDefaults so that you can have them reflected by default even if you don't use an explicit JSONConfig object.  You can send java.lang.Class objects to these methods or you can send other objects and the necessary java.lang.Class object will be inferred from them.
 
 Global reflection is enabled by calling JSONConfig.setReflectUnknownObjects(boolean) with a value of true.  This will use reflection on all unrecognized objects.  This method is also available in JSONConfigDefaults if you want this to be the default.
 
