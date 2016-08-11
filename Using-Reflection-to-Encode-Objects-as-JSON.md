@@ -27,3 +27,5 @@ This still gives you less control over your JSON output than using Maps or JSONA
     cfg.setReflectUnknownObjects(true);
     cfg.setPrivacyLevel(ReflectUtil.PRIVATE);      // include all fields.
     String json = JSONUtil.toJSON(someObj, cfg);
+
+The code to do this is currently in the repository waiting for me to release it.  I'm still working on some testing and improving the comments to match some of the new features in this release.  It should be released within the next few days.
