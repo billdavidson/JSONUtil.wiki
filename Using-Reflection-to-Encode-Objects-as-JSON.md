@@ -1,4 +1,4 @@
-As of the upcoming 1.9 release, JSONUtil will no longer require you to put objects into Maps if you do not want to do so.  It can examine your objects using Java's reflection API and generate the JSON automatically.  Reflection is not enabled by default.  If you do not enable reflection, then unrecognized objects will continue to have their toString() method called and the value encoded as a normal String.
+As of the upcoming 1.9 release, JSONUtil will no longer require you to put objects into Maps if you do not wish to do so.  It can examine your objects using Java's reflection API and generate the JSON automatically.  Reflection is not enabled by default.  If you do not enable reflection, then unrecognized objects will continue to have their toString() method called and the value encoded as a normal String.
 
 There are two ways to enable reflection: selective and global.
 
