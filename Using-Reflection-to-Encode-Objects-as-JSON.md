@@ -18,12 +18,12 @@ This still gives you less control over your JSON output than using Maps or JSONA
     MyObj someObj = new MyObj(p1, p2, p3);
     JSONConfig cfg = new JSONConfig();
     cfg.addReflectClass(MyObj.class);
-    cfg.setPrivacyLevel(ReflectUtil.PROTECTED);
+    cfg.setPrivacyLevel(ReflectUtil.PROTECTED);    // include public and protected fields/getters.
     String json = JSONUtil.toJSON(someObj, cfg);
 
 ### Global Reflection Example
     MyObj someObj = new MyObj(p1, p2, p3);
     JSONConfig cfg = new JSONConfig();
     cfg.setReflectUnknownObjects(true);
-    cfg.setPrivacyLevel(ReflectUtil.PRIVATE);
+    cfg.setPrivacyLevel(ReflectUtil.PRIVATE);      // include all fields.
     String json = JSONUtil.toJSON(someObj, cfg);
