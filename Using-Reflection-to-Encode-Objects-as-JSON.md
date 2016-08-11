@@ -12,4 +12,4 @@ The reflection code looks for Javabean name compliant getter methods to get the 
 
 JSONConfig.setPrivacyLevel(int) sets the privacy level for including fields in the reflected output.  By default, the privacy level is set to ReflectUtil.PUBLIC which means that only fields which are public or which have a public getter method will be included.  Other levels are ReflectUtil.PROTECTED, ReflectUtil.PACKAGE and ReflectUtil.PRIVATE.  If you use ReflectUtil.PRIVATE then all non-transient instance fields will be included in the JSON output, even if they do not have getters.  This method is also available in JSONConfigDefaults if you wish to set a default level other than ReflectUtil.PUBLIC.
 
-This still gives you less control over your JSON output than using Maps or JSONAble's but it can be more convenient.  Be mindful of sensitive data that you might have in your objects that could end up in your JSON.
+This still gives you less control over your JSON output than using Maps or JSONAble's but it can be more convenient.  Be mindful of sensitive or security related data that you might have in your objects that could end up in your JSON.
