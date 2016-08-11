@@ -6,7 +6,7 @@ Selective reflection only operates on those classes which you explicitly choose.
 
 Global reflection is enabled by calling JSONConfig.setReflectUnknownObjects(boolean) with a value of true.  This will use reflection on all unrecognized objects.  This method is also available in JSONConfigDefaults if you want this to be the default.
 
-Fields will only be included if they are instance fields (not static) and not transient.  By definition, transient fields are not supposed to be serialized.
+Fields will only be included if they are instance fields (not static) and not transient.  By definition, transient fields are not supposed to be serialized.  Instance fields from super classes will be included if they satisfy the privacy criteria described below.
 
 The reflection code looks for JavaBeans naming convention compliant getter methods to get the values of the fields.  For example if you have a field called "foo" it will look for a parameterless method called "getFoo" to call to get the value.  If it cannot find such a method for a given field then it will attempt to access the field directly.
 
