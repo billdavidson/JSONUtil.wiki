@@ -25,19 +25,19 @@ Be mindful of sensitive or security related data that you might have in your obj
     cfg.setPrivacyLevel(ReflectUtil.PROTECTED);    // include public and protected fields/getters.
     String json = JSONUtil.toJSON(someObj, cfg);
 
-### Global Reflection Example
-    MyObj someObj = new MyObj(p1, p2, p3);
-    JSONConfig cfg = new JSONConfig();
-    cfg.setReflectUnknownObjects(true);
-    cfg.setPrivacyLevel(ReflectUtil.PRIVATE);      // include all fields.
-    String json = JSONUtil.toJSON(someObj, cfg);
-
-### JSONReflectedClass Example
+### Selective Reflection with Fields Example
     MyObj someObj = new MyObj(p1, p2, p3);
     Set<String> myFields = new LinkedHashSet<String>(Arrays.asList("p1", "p4"));
     JSONReflectedClass refClass = new JSONReflectedClass(MyObj.class, myFields);
     JSONConfig cfg = new JSONConfig();
     cfg.addReflectClass(refClass);
+    String json = JSONUtil.toJSON(someObj, cfg);
+
+### Global Reflection Example
+    MyObj someObj = new MyObj(p1, p2, p3);
+    JSONConfig cfg = new JSONConfig();
+    cfg.setReflectUnknownObjects(true);
+    cfg.setPrivacyLevel(ReflectUtil.PRIVATE);      // include all fields.
     String json = JSONUtil.toJSON(someObj, cfg);
 
 The code to do this is currently in the repository waiting for me to release it.  I'm still working on some testing and improving the comments to match some of the new features in this release.  It should be released within the next few days.
