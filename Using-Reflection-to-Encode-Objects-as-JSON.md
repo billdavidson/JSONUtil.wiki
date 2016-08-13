@@ -32,7 +32,7 @@ For more precise control, you can wrap a class in a JSONReflectedClass object an
 
 ### JSONReflectedClass Example
     MyObj someObj = new MyObj(p1, p2, p3);
-    Set<String> myFields = new HashSet<String>(Arrays.asList("p1", "p4"));
+    Set<String> myFields = new LinkedHashSet<String>(Arrays.asList("p1", "p4"));
     JSONReflectedClass refClass = new JSONReflectedClass(MyObj.class, myFields);
     JSONConfig cfg = new JSONConfig();
     cfg.addReflectClass(refClass);
