@@ -10,7 +10,7 @@ There are three ways to enable reflection: selective, selective with fields, and
   <dt>Selective with Fields</dt>
   <dd>This gives more precise control.   You wrap your class in a JSONReflectedClass object and specify the set of field names from that object to be included and then you send the JSONReflectedClass object to JSONConfig.addReflectClass(Object) et al as if it was a normal object.  This method ignores privacy settings and allows the use of static fields, transient fields and fields which do not actually exist but which have getters that look like JavaBeans compliant getter names.  This works even if you have global reflection enabled because known reflected objects are looked up even when global reflection is enabled.</dd>
   <dt>Global reflection</dt>
-  <dd>is enabled by calling JSONConfig.setReflectUnknownObjects(boolean) with a value of true.  This will use reflection on all unrecognized objects.  This method is also available in JSONConfigDefaults if you want this to be the default.</dd>
+  <dd>This is enabled by calling JSONConfig.setReflectUnknownObjects(boolean) with a value of true.  This will use reflection on all unrecognized objects.  This method is also available in JSONConfigDefaults if you want this to be the default.</dd>
 </dl>
 
 Fields will only be included if they are instance fields (not static) and not transient.  By definition, transient fields are not supposed to be serialized.  Instance fields from super classes will be included if they satisfy the privacy criteria described below.
