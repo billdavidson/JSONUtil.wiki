@@ -14,6 +14,8 @@ JSONConfig.setPrivacyLevel(int) sets the privacy level for including fields in t
 
 This still gives you less control over your JSON output than using Maps or JSONAble's but it can be more convenient.  Be mindful of sensitive or security related data that you might have in your objects that could end up in your JSON.
 
+For more precise control, you can wrap an object in a JSONReflectedClass object and specify the set of field names from that object to be included.  This method ignores privacy settings and allows the use of static fields, volatile fields and fields which do not actually exists but which have getters that look like JavaBeans compliant getter names.
+
 ### Selective Reflection Example
     MyObj someObj = new MyObj(p1, p2, p3);
     JSONConfig cfg = new JSONConfig();
@@ -26,6 +28,14 @@ This still gives you less control over your JSON output than using Maps or JSONA
     JSONConfig cfg = new JSONConfig();
     cfg.setReflectUnknownObjects(true);
     cfg.setPrivacyLevel(ReflectUtil.PRIVATE);      // include all fields.
+    String json = JSONUtil.toJSON(someObj, cfg);
+
+### JSONReflectedClass Example
+    MyObj someObj = new MyObj(p1, p2, p3);
+    Set<String> myFields = new HashSet<String>(Arrays.asList("p1", "p4"));
+    JSONReflectedClass refClass = new JSONReflectedClass(someObj, myFields);
+    JSONConfig cfg = new JSONConfig();
+    cfg.addReflectClass(refClass);
     String json = JSONUtil.toJSON(someObj, cfg);
 
 The code to do this is currently in the repository waiting for me to release it.  I'm still working on some testing and improving the comments to match some of the new features in this release.  It should be released within the next few days.
