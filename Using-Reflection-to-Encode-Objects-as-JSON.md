@@ -33,7 +33,7 @@ For more precise control, you can wrap an object in a JSONReflectedClass object 
 ### JSONReflectedClass Example
     MyObj someObj = new MyObj(p1, p2, p3);
     Set<String> myFields = new HashSet<String>(Arrays.asList("p1", "p4"));
-    JSONReflectedClass refClass = new JSONReflectedClass(someObj, myFields);
+    JSONReflectedClass refClass = new JSONReflectedClass(MyObj.class, myFields);
     JSONConfig cfg = new JSONConfig();
     cfg.addReflectClass(refClass);
     String json = JSONUtil.toJSON(someObj, cfg);
