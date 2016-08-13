@@ -1,8 +1,12 @@
 As of the upcoming 1.9 release, JSONUtil will no longer require you to put object data into Maps if you do not wish to do so.  It can examine your objects using Java's reflection API and generate the JSON automatically.  Reflection is not enabled by default.  If you do not enable reflection then unrecognized objects will continue to have their toString() method called and the value encoded as a normal String.
 
-There are two ways to enable reflection: selective and global.
+Keep in mind that reflection is probably a fair bit slower than putting things in maps on your own.  If performance is an issue for you, you may want to do some profiling to make sure that reflection is not causing you too much of a performance degradation.
+
+There are three ways to enable reflection: selective, selective with fields, and global.
 
 Selective reflection only operates on those classes which you explicitly choose.  You do this by adding classes to your JSONConfig object via JSONConfig.addReflectClass(Object) or JSONConfig.addReflectClasses(Collection).  These methods are also available in JSONConfigDefaults so that you can have them reflected by default even if you don't use an explicit JSONConfig object.  You can send java.lang.Class objects to these methods or you can send other objects and the necessary java.lang.Class object will be inferred from them.
+
+Selective with fields gives more precise control.   You wrap your class in a JSONReflectedClass object and specify the set of field names from that object to be included and then you send the JSONReflectedClass object to JSONConfig.addReflectClass(Object) et al as if it was a normal object.  This method ignores privacy settings and allows the use of static fields, transient fields and fields which do not actually exist but which have getters that look like JavaBeans compliant getter names.  This works even if you have global reflection enabled because known reflected objects are looked up even when global reflection is enabled.
 
 Global reflection is enabled by calling JSONConfig.setReflectUnknownObjects(boolean) with a value of true.  This will use reflection on all unrecognized objects.  This method is also available in JSONConfigDefaults if you want this to be the default.
 
@@ -12,9 +16,7 @@ The reflection code looks for JavaBeans naming convention compliant getter metho
 
 JSONConfig.setPrivacyLevel(int) sets the privacy level for including fields in the reflected output.  By default, the privacy level is set to ReflectUtil.PUBLIC which means that only fields which are public or which have a public getter method will be included.  Other levels are ReflectUtil.PROTECTED, ReflectUtil.PACKAGE and ReflectUtil.PRIVATE.  If you use ReflectUtil.PRIVATE then all non-transient instance fields will be included in the JSON output, even if they are private and do not have getters.  This method is also available in JSONConfigDefaults if you wish to set a default level other than ReflectUtil.PUBLIC.
 
-This still gives you less control over your JSON output than using Maps or JSONAble's but it can be more convenient.  Be mindful of sensitive or security related data that you might have in your objects that could end up in your JSON.
-
-For more precise control, you can wrap a class in a JSONReflectedClass object and specify the set of field names from that object to be included.  This method ignores privacy settings and allows the use of static fields, transient fields and fields which do not actually exist but which have getters that look like JavaBeans compliant getter names.  This works even if you have global reflection enabled because known reflected objects are looked up even when global reflection is enabled.
+Be mindful of sensitive or security related data that you might have in your objects that could end up in your JSON.  That sort of data is a bit more obvious when you're packing maps and can easily be forgotten when using reflection.
 
 ### Selective Reflection Example
     MyObj someObj = new MyObj(p1, p2, p3);
