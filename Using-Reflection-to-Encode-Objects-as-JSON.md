@@ -14,7 +14,7 @@ JSONConfig.setPrivacyLevel(int) sets the privacy level for including fields in t
 
 This still gives you less control over your JSON output than using Maps or JSONAble's but it can be more convenient.  Be mindful of sensitive or security related data that you might have in your objects that could end up in your JSON.
 
-For more precise control, you can wrap a class in a JSONReflectedClass object and specify the set of field names from that object to be included.  This method ignores privacy settings and allows the use of static fields, volatile fields and fields which do not actually exist but which have getters that look like JavaBeans compliant getter names.
+For more precise control, you can wrap a class in a JSONReflectedClass object and specify the set of field names from that object to be included.  This method ignores privacy settings and allows the use of static fields, volatile fields and fields which do not actually exist but which have getters that look like JavaBeans compliant getter names.  This works even if you have global reflection enabled, as known reflected objects are looked up even when global reflection is enabled.
 
 ### Selective Reflection Example
     MyObj someObj = new MyObj(p1, p2, p3);
