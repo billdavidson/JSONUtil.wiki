@@ -4,11 +4,14 @@ Keep in mind that reflection is probably a fair bit slower than putting things i
 
 There are three ways to enable reflection: selective, selective with fields, and global.
 
-Selective reflection only operates on those classes which you explicitly choose.  You do this by adding classes to your JSONConfig object via JSONConfig.addReflectClass(Object) or JSONConfig.addReflectClasses(Collection).  These methods are also available in JSONConfigDefaults so that you can have them reflected by default even if you don't use an explicit JSONConfig object.  You can send java.lang.Class objects to these methods or you can send other objects and the necessary java.lang.Class object will be inferred from them.
-
-Selective with fields gives more precise control.   You wrap your class in a JSONReflectedClass object and specify the set of field names from that object to be included and then you send the JSONReflectedClass object to JSONConfig.addReflectClass(Object) et al as if it was a normal object.  This method ignores privacy settings and allows the use of static fields, transient fields and fields which do not actually exist but which have getters that look like JavaBeans compliant getter names.  This works even if you have global reflection enabled because known reflected objects are looked up even when global reflection is enabled.
-
-Global reflection is enabled by calling JSONConfig.setReflectUnknownObjects(boolean) with a value of true.  This will use reflection on all unrecognized objects.  This method is also available in JSONConfigDefaults if you want this to be the default.
+<dl>
+  <dt>Selective Reflection</dt>
+  <dd>This only operates on those classes which you explicitly choose.  You do this by adding classes to your JSONConfig object via JSONConfig.addReflectClass(Object) or JSONConfig.addReflectClasses(Collection).  These methods are also available in JSONConfigDefaults so that you can have them reflected by default even if you don't use an explicit JSONConfig object.  You can send java.lang.Class objects to these methods or you can send other objects and the necessary java.lang.Class object will be inferred from them.</dd>
+  <dt>Selective with Fields</dt>
+  <dd>This gives more precise control.   You wrap your class in a JSONReflectedClass object and specify the set of field names from that object to be included and then you send the JSONReflectedClass object to JSONConfig.addReflectClass(Object) et al as if it was a normal object.  This method ignores privacy settings and allows the use of static fields, transient fields and fields which do not actually exist but which have getters that look like JavaBeans compliant getter names.  This works even if you have global reflection enabled because known reflected objects are looked up even when global reflection is enabled.</dd>
+  <dt>Global reflection</dt>
+  <dd>is enabled by calling JSONConfig.setReflectUnknownObjects(boolean) with a value of true.  This will use reflection on all unrecognized objects.  This method is also available in JSONConfigDefaults if you want this to be the default.</dd>
+</dl>
 
 Fields will only be included if they are instance fields (not static) and not transient.  By definition, transient fields are not supposed to be serialized.  Instance fields from super classes will be included if they satisfy the privacy criteria described below.
 
