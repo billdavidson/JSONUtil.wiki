@@ -30,8 +30,7 @@ Be mindful of sensitive or security related data that you might have in your obj
 
 ### Selective Reflection with Fields Example
     JSONConfig cfg = new JSONConfig();
-    cfg.addReflectClass(new JSONReflectedClass(MyObj.class,
-                        new LinkedHashSet<String>(Arrays.asList("p1", "p4"))));
+    cfg.addReflectClass(new JSONReflectedClass(MyObj.class, Arrays.asList("p1", "p4")));
     MyObj someObj = new MyObj(p1, p2, p3);
     String json = JSONUtil.toJSON(someObj, cfg);
 
