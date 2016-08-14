@@ -22,25 +22,24 @@ If you don't specify fields, then JSONConfig.setPrivacyLevel(int) sets the priva
 Be mindful of sensitive or security related data that you might have in your objects that could end up in your JSON.  That sort of data is a bit more obvious when you're packing maps and can easily be forgotten when using reflection.
 
 ### Selective Reflection Example
-    MyObj someObj = new MyObj(p1, p2, p3);
     JSONConfig cfg = new JSONConfig();
     cfg.addReflectClass(MyObj.class);
     cfg.setPrivacyLevel(ReflectUtil.PROTECTED);    // include public and protected fields/getters.
+    MyObj someObj = new MyObj(p1, p2, p3);
     String json = JSONUtil.toJSON(someObj, cfg);
 
 ### Selective Reflection with Fields Example
+    JSONConfig cfg = new JSONConfig();
     MyObj someObj = new MyObj(p1, p2, p3);
     Set<String> myFields = new LinkedHashSet<String>(Arrays.asList("p1", "p4"));
-    JSONReflectedClass refClass = new JSONReflectedClass(MyObj.class, myFields);
-    JSONConfig cfg = new JSONConfig();
-    cfg.addReflectClass(refClass);
+    cfg.addReflectClass(new JSONReflectedClass(MyObj.class, myFields));
     String json = JSONUtil.toJSON(someObj, cfg);
 
 ### Global Reflection Example
-    MyObj someObj = new MyObj(p1, p2, p3);
     JSONConfig cfg = new JSONConfig();
     cfg.setReflectUnknownObjects(true);
     cfg.setPrivacyLevel(ReflectUtil.PRIVATE);      // include all fields.
+    MyObj someObj = new MyObj(p1, p2, p3);
     String json = JSONUtil.toJSON(someObj, cfg);
 
 The code to do this is currently in the repository waiting for me to release it.  I'm still working on some testing and improving the comments to match some of the new features in this release.  It should be released within the next few days.
