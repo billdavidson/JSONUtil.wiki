@@ -1,6 +1,6 @@
 As of the upcoming 1.9 release, JSONUtil will no longer require you to put object data into Maps if you do not wish to do so.  It can examine your objects using Java's reflection API and generate the JSON automatically.  Reflection is not enabled by default.  If you do not enable reflection then unrecognized objects will continue to have their toString() method called and the value encoded as a normal String.
 
-Keep in mind that reflection is a fair bit slower than putting things in maps on your own.  If performance is an issue for you, you may want to do some profiling to make sure that reflection is not causing you too much of a performance degradation.  You can improve performance by enabling the caching of reflection data using JSONConfig.setCacheRelectionData(true).  This will cost you some non-trivial memory space which could be significant if you reflect a lot of classes so there are always trade-offs.
+Keep in mind that reflection is a fair bit slower than putting things in maps on your own.  If performance is an issue for you, then you may want to do some profiling to make sure that reflection is not causing you too much of a performance degradation.  You can improve performance by enabling the caching of reflection data using JSONConfig.setCacheRelectionData(true).  This will cost you some memory space which could be significant if you reflect a lot of classes so there are always trade-offs.
 
 There are three ways to enable reflection: selective, selective with fields, and global.
 
