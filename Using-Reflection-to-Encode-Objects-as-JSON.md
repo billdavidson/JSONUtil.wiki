@@ -2,7 +2,7 @@ As of the upcoming 1.9 release, JSONUtil will no longer require you to put objec
 
 Keep in mind that reflection is a fair bit slower than putting things into maps on your own.  If performance is an issue for you, then you may want to do some profiling to make sure that reflection is not causing you too much of a performance degradation.  You can improve reflection performance by enabling the caching of reflection data using JSONConfig.setCacheReflectionData(true).  This will cost you some memory space which could be significant if you reflect a lot of classes.  There are always trade-offs.  In my tests, caching typically reduced run times by over 80% vs. uncached reflection.
 
-There are three ways to enable reflection: selective, selective with fields, and global.  You can mix and match them.  Use of one of them does not exclude the use of the others.
+There are three ways to enable reflection: selective, selective with fields, and global.
 
 <dl>
   <dt>Selective Reflection</dt>
