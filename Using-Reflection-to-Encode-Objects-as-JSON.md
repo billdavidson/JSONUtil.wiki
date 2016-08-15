@@ -1,4 +1,4 @@
-As of the upcoming 1.9 release, JSONUtil will no longer require you to put object data into Maps if you do not wish to do so.  It can examine your objects using Java's reflection API and generate the JSON automatically.  Reflection is not enabled by default.  If you do not enable reflection then unrecognized objects will continue to have their toString() method called and the value encoded as a normal String.
+As of the 1.9 release, JSONUtil no longer requires you to put object data into Maps if you do not wish to do so.  It can examine your objects using Java's reflection API and generate the JSON automatically.  Reflection is not enabled by default.  If you do not enable reflection then unrecognized objects will continue to have their toString() method called and the value encoded as a normal String.
 
 Keep in mind that reflection can be a fair bit slower than putting things into maps on your own.  If performance is an issue for you, then you may want to do some profiling to make sure that reflection is not causing you too much of a performance degradation.  You can improve reflection performance by enabling the caching of reflection data using JSONConfig.setCacheReflectionData(true).  This will cost you some memory space which could be significant if you reflect a lot of classes.  There are always trade-offs.  In my tests, caching typically reduced run times by over 80% vs. uncached reflection and sometimes even approaches the speed of loading of maps.  Newer JVM's do better than older JVM's and they do better as they run longer (newer JVM's can learn and optimize over run time better than older JVM's).  Java 5 is dramatically slower than all newer versions of Java for all three types (Maps, reflection and reflection with caching).
 
@@ -40,5 +40,3 @@ Be mindful of sensitive or security related data that you might have in your obj
     cfg.setPrivacyLevel(ReflectUtil.PRIVATE);      // include all fields.
     MyObj someObj = new MyObj(p1, p2, p3);
     String json = JSONUtil.toJSON(someObj, cfg);
-
-The code to do this is currently in the repository waiting for me to release it.  I'm still working on some testing and improving the comments to match some of the new features in this release.  It should be released within the next few days.
