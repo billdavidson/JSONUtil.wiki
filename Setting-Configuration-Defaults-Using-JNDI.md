@@ -7,6 +7,7 @@ $CATALINA_BASE/conf/Catalina/myHost/MyApp.xml
 In that file you should put a Context tag for your app.  Within that tag you should create Environment tags which contain the properties that you want to change and the values that you want to change them to.  This example disables property name validation and enables full JSON identifier code points.  It also sets the default locale to Spanish and disables logging and MBean registration.
 
     <Context path="/MyApp">
+       <Environment name="org/kopitubruk/util/json/appName" type="java.lang.String" value="MyApp" override="false" />
        <Environment name="org/kopitubruk/util/json/validatePropertyNames" type="java.lang.Boolean" value="false" override="false" />
        <Environment name="org/kopitubruk/util/json/fullJSONIdentifierCodePoints" type="java.lang.Boolean" value="true" override="false" />
        <Environment name="org/kopitubruk/util/json/locale" type="java.lang.String" value="es" override="false" />
