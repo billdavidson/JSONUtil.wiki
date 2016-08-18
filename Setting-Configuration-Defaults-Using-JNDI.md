@@ -17,7 +17,7 @@ In that file you should put a Context tag for your app.  Within that tag you sho
 
 You may want different defaults for development and testing than you do for production.  For example, property name validation is probably a good idea for development and testing but you might want to improve performance in production by disabling validation on your production servers only.
 
-It is possible to put those Environment tags inside the Context tag in your $CATALINA_BASE/conf/context.xml file.  That is probably not a good idea as it will change the defaults for all applications being run by that server.
+It is possible to put those Environment tags inside the Context tag in your $CATALINA_BASE/conf/context.xml file.  That is probably not a good idea.
 
 If you're using Glassfish, JBoss or some other web tier container, see its documentation for how to set variables in JNDI.
 
