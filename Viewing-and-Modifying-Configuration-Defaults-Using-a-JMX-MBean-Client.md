@@ -2,6 +2,12 @@ There are a few MBean clients available.  I prefer [jvisualvm](http://visualvm.j
 
 You should probably set an appName in your environment to avoid MBean collisions when multiple webapps use this library in the same web tier container at the same time.  See the [JNDI Wiki page](https://github.com/billdavidson/JSONUtil/wiki/Setting-Configuration-Defaults-Using-JNDI) or the JSONConfigDefaults API page for more information how to do that.
 
+#### Flags in jvisualvm
+[flags](https://raw.githubusercontent.com/billdavidson/billdavidson.github.io/master/images/flags.png)
+
+#### Operations in jvisualvm
+[operations](https://raw.githubusercontent.com/billdavidson/billdavidson.github.io/master/images/operations.png)
+
 Since MBeans can expose serious security risks, web tier containers provide authentication schemes which you have to get past before you can access the MBean server on remote systems.  See your server software's documentation for how to set that up and use it.
 
 Once you're connected and open the tab/page for MBeans, JSONUtil's defaults can be viewed and modified by navigating to org.kopitubruk.util.json.JSONConfigDefaults.  From there you can select properties to view or modify or operations to run.
