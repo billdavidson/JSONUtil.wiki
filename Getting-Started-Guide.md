@@ -2,7 +2,7 @@ You will need to have [Apache Commons Logging](http://commons.apache.org/proper/
 
 If you are using Maven, see the pom.xml for how this is done.  See the [Maven Central Repository](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22org.kopitubruk.util%22%20AND%20a%3A%22JSONUtil%22) page for the release that you want for XML to add to your pom.xml to include JSONUtil as a dependency.  The MCR also supports some other dependency based build tools such as Gradle and provides dependency configuration information for those as well.
 
-#### Example dependencies in pom.xml for Maven users using the Java 8 version of JSONUtil (version changes will be needed for earlier version of Java)
+#### Example dependencies in pom.xml for Maven users using the Java 8 version of JSONUtil
     <dependency>
         <groupId>commons-logging</groupId>
         <artifactId>commons-logging</artifactId>
@@ -15,6 +15,8 @@ If you are using Maven, see the pom.xml for how this is done.  See the [Maven Ce
         <version>1.9.1</version>
         <scope>provided</scope>
     </dependency>
+
+If you are using Java 7, then the above version would be 1.9.1-java7.  Java 6 and Java 5 are done similarly.
 
 If you are not using Maven or another tool that downloads dependencies automatically, then you will have to download the [jar file for the library](http://commons.apache.org/proper/commons-logging/download_logging.cgi) and place it in your runtime classpath.  The same goes for the JSONUtil jar file, which is available from the [releases](https://github.com/billdavidson/JSONUtil/releases) page.
 
