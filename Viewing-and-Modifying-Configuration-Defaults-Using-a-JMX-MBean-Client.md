@@ -4,10 +4,12 @@ There are a few MBean clients available.  I prefer [jvisualvm](http://visualvm.j
 
 You should probably set an appName in your environment to avoid MBean collisions when multiple webapps use this library in the same web tier container at the same time.  See the [JNDI Wiki page](https://github.com/billdavidson/JSONUtil/wiki/Setting-Configuration-Defaults-Using-JNDI) or the JSONConfigDefaults API page for more information how to do that.
 
-#### Attribute Defaults (mostly booleans) in jvisualvm on JUnit tests running in Eclipse (appName=TestJSONUtil)
+In the examples below, jvisualvm is looking at a JSONConfigDefaultsMBean running locally in my JUnit tests from Eclipse.  My JUnit tests set appName=TestJSONUtil in JNDI, which is why that's showing up in jvisualvm.
+
+#### Attribute Defaults (mostly booleans) in Java VisualVM
 ![flags](https://raw.githubusercontent.com/billdavidson/billdavidson.github.io/master/images/flags.png)
 
-#### Operations in jvisualvm on JUnit tests running in Eclipse
+#### Operations in  in Java VisualVM
 ![operations](https://raw.githubusercontent.com/billdavidson/billdavidson.github.io/master/images/operations.png)
 
 Since MBeans can expose serious security risks, web tier containers provide authentication schemes which you have to get past before you can access the MBean server on remote systems.  See your server software's documentation for how to set that up and use it.
