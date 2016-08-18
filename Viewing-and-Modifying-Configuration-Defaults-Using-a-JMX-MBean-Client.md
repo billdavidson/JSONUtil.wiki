@@ -1,8 +1,10 @@
+With a JMX MBean client, you can view and modify the values of most of JSONUtil's defaults while your application is running.  There are a few additional operations available such as flushing the reflection cache and listing the classes that are currently selected for reflection.
+
 There are a few MBean clients available.  I prefer [jvisualvm](http://visualvm.java.net/) which is packaged with the standard JDK from Oracle.  Some people prefer [jconsole](https://en.wikipedia.org/wiki/JConsole) which is also packaged with the standard JDK.  There are [others from other sources](https://www.google.com/#q=best+jmx+clients).  Some clients (like jvisualvm) require you to load a plugin in order to support MBeans.  You'll need to do that before you can access the MBeans with it.
 
 You should probably set an appName in your environment to avoid MBean collisions when multiple webapps use this library in the same web tier container at the same time.  See the [JNDI Wiki page](https://github.com/billdavidson/JSONUtil/wiki/Setting-Configuration-Defaults-Using-JNDI) or the JSONConfigDefaults API page for more information how to do that.
 
-#### Flags in jvisualvm
+#### Boolean Flag Defaults in jvisualvm
 ![flags](https://raw.githubusercontent.com/billdavidson/billdavidson.github.io/master/images/flags.png)
 
 #### Operations in jvisualvm
