@@ -34,7 +34,7 @@ The JSONParser class will parse JSON data.  It converts Javascript objects to Li
 
 Error messages in exceptions and log messages are internationalized, though the only localizations available are currently English (default) and Spanish.  If you would like to submit other localizations or correct my poor Spanish, please submit an [issue](https://github.com/billdavidson/JSONUtil/issues) for this project.
 
-Reflection is supported if you don't want to make maps.  See [Using Reflection to Encode Objects as JSON](https://github.com/billdavidson/JSONUtil/wiki/Using-Reflection-to-Encode-Objects-as-JSON) to learn how to use reflection to encode objects.
+Reflection is supported if you don't want to make maps.  See [Using Reflection to Encode Objects as JSON](https://github.com/billdavidson/JSONUtil/wiki/Using-Reflection-to-Encode-Objects-as-JSON) to learn how to use reflection to encode objects with less effort.
 
 ###### Basic Usage:
 
