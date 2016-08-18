@@ -12,7 +12,7 @@ If you are using Maven, see the pom.xml for how this is done.  See the [Maven Ce
     <dependency>
         <groupId>org.kopitubruk.util</groupId>
         <artifactId>JSONUtil</artifactId>
-        <version>1.9</version>
+        <version>1.9.1</version>
         <scope>provided</scope>
     </dependency>
 
