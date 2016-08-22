@@ -15,6 +15,14 @@ In that file you should put a Context tag for your app.  Within that tag you sho
        <Environment name="org/kopitubruk/util/json/registerMBean" type="java.lang.Boolean" value="false" override="false" />
     </Context>
 
+Because the appName tends to remain consistent across all deployments, it might be preferable to put it into your webapp's web.xml.  This should work with all JEE web tier containers.  There is a different syntax for adding context environment variables in web.xml:
+
+    <env-entry>
+      <env-entry-name>org/kopitubruk/util/json/appName</env-entry-name>
+      <env-entry-type>java.lang.String</env-entry-type>
+      <env-entry-value>MyApp</env-entry-value>
+    </env-entry>
+
 You may want different defaults for development and testing than you do for production.  For example, property name validation is probably a good idea for development and testing but you might want to improve performance in production by disabling validation on your production servers only.
 
 It is possible to put those Environment tags inside the Context tag in your $CATALINA_BASE/conf/context.xml file.  That is probably not a good idea.
