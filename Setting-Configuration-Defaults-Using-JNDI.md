@@ -23,6 +23,8 @@ Because the appName tends to remain consistent across all deployments, it might 
       <env-entry-value>MyApp</env-entry-value>
     </env-entry>
 
+You can use the same mechanism for other defaults provided that you want them the same across all deployments of your app.
+
 You may want different defaults for development and testing than you do for production.  For example, property name validation is probably a good idea for development and testing but you might want to improve performance in production by disabling validation on your production servers only.
 
 It is possible to put those Environment tags inside the Context tag in your $CATALINA_BASE/conf/context.xml file.  That is probably not a good idea.
