@@ -35,6 +35,8 @@ The [API page in the Javadoc](http://kopitubruk.org/JSONUtil/javadoc) for the JS
 
 or if you prefer in a servlet to write the JSON output directly to the ServletResponse:
 
+    response.setHeader("Cache-Control", "no-cache");
+    response.setContentType("application/json; charset=UTF-8");
     JSONUtil.toJSON(myData, response.getWriter());
 
 Reflection is supported if you don't want to make maps.  See [Using Reflection to Encode Objects as JSON](https://github.com/billdavidson/JSONUtil/wiki/Using-Reflection-to-Encode-Objects-as-JSON) to learn how to make JSONUtil use reflection to encode your objects with less effort on your part.
