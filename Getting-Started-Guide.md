@@ -22,20 +22,6 @@ If you are not using Maven or another tool that downloads dependencies automatic
 
 The [API page in the Javadoc](http://kopitubruk.org/JSONUtil/javadoc) for the JSONUtil class will tell you most of what you need to know.  You send top level objects such as Maps to a static toJSON method and it returns a JSON string or writes JSON to an object that you provide that extends the abstract class java.io.Writer.
 
-There is an interface provided called JSONAble, which JSONUtil knows to use for objects that generate their own JSON.
-
-Configuration options are in JSONConfig, which is an optional configuration object to control validation and encoding options.  Most of the time, most users will find that the defaults are adequate and they won't feel the need to create and pass a JSONConfig object.
-
-Defaults for configuration options can also be modified by using the JSONConfigDefaults class.  Keep in mind that doing so will affect the defaults for all JSONConfig objects created the same class loader, including those created by the JSONUtil.toJSON(...) methods that don't take a JSONConfig as an argument.
-
-If you are running in a JEE web tier container (Tomcat, JBoss, Glassfish, etc.) [you can permanently change most of the defaults using JNDI variables](https://github.com/billdavidson/JSONUtil/wiki/Setting-Configuration-Defaults-Using-JNDI).  See the JSONConfigDefaults class for more information.  [Most of the defaults can be viewed or modified via a JMX MBean client](https://github.com/billdavidson/JSONUtil/wiki/Viewing-and-Modifying-Configuration-Defaults-Using-a-JMX-MBean-Client) as well.
-
-The JSONParser class will parse JSON data.  It converts Javascript objects to LinkedHashMap's with the property names being the keys.  It converts Javascript arrays to ArrayList's.  It is more permissive in the data that it accepts than the JSON standard. It allows Javascript strings with either type of quote.  It allows unquoted identifiers. It allows full Javascript numbers. It also allows ECMAScript 6 style code point escapes.  This parser should never be used as a JSON validator due to this permissiveness.
-
-Error messages in exceptions and log messages are internationalized, though the only localizations available are currently English (default) and Spanish.  If you would like to submit other localizations or correct my poor Spanish, please submit an [issue](https://github.com/billdavidson/JSONUtil/issues) for this project.
-
-Reflection is supported if you don't want to make maps.  See [Using Reflection to Encode Objects as JSON](https://github.com/billdavidson/JSONUtil/wiki/Using-Reflection-to-Encode-Objects-as-JSON) to learn how to use reflection to encode objects with less effort.
-
 ###### Basic Usage:
 
     Integer x = 5;
@@ -50,3 +36,18 @@ Reflection is supported if you don't want to make maps.  See [Using Reflection t
 or if you prefer in a servlet to write the JSON output directly to the ServletResponse:
 
     JSONUtil.toJSON(myData, response.getWriter());
+
+There is an interface provided called JSONAble, which JSONUtil knows to use for objects that generate their own JSON.
+
+Configuration options are in JSONConfig, which is an optional configuration object to control validation and encoding options.  Most of the time, most users will find that the defaults are adequate and they won't feel the need to create and pass a JSONConfig object.
+
+Defaults for configuration options can also be modified by using the JSONConfigDefaults class.  Keep in mind that doing so will affect the defaults for all JSONConfig objects created the same class loader, including those created by the JSONUtil.toJSON(...) methods that don't take a JSONConfig as an argument.
+
+If you are running in a JEE web tier container (Tomcat, JBoss, Glassfish, etc.) [you can permanently change most of the defaults using JNDI variables](https://github.com/billdavidson/JSONUtil/wiki/Setting-Configuration-Defaults-Using-JNDI).  See the JSONConfigDefaults class for more information.  [Most of the defaults can be viewed or modified via a JMX MBean client](https://github.com/billdavidson/JSONUtil/wiki/Viewing-and-Modifying-Configuration-Defaults-Using-a-JMX-MBean-Client) as well.
+
+The JSONParser class will parse JSON data.  It converts Javascript objects to LinkedHashMap's with the property names being the keys.  It converts Javascript arrays to ArrayList's.  It is more permissive in the data that it accepts than the JSON standard. It allows Javascript strings with either type of quote.  It allows unquoted identifiers. It allows full Javascript numbers. It also allows ECMAScript 6 style code point escapes.  This parser should never be used as a JSON validator due to this permissiveness.
+
+Error messages in exceptions and log messages are internationalized, though the only localizations available are currently English (default) and Spanish.  If you would like to submit other localizations or correct my poor Spanish, please submit an [issue](https://github.com/billdavidson/JSONUtil/issues) for this project.
+
+Reflection is supported if you don't want to make maps.  See [Using Reflection to Encode Objects as JSON](https://github.com/billdavidson/JSONUtil/wiki/Using-Reflection-to-Encode-Objects-as-JSON) to learn how to use reflection to encode objects with less effort.
+
