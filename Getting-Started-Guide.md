@@ -37,7 +37,8 @@ or if you prefer in a servlet to write the JSON output directly to the ServletRe
 
     JSONUtil.toJSON(myData, response.getWriter());
 
-There is an interface provided called JSONAble, which JSONUtil knows to use for objects that generate their own JSON.
+
+Reflection is supported if you don't want to make maps.  See [Using Reflection to Encode Objects as JSON](https://github.com/billdavidson/JSONUtil/wiki/Using-Reflection-to-Encode-Objects-as-JSON) to learn how to use reflection to encode objects with less effort.
 
 Configuration options are in JSONConfig, which is an optional configuration object to control validation and encoding options.  Most of the time, most users will find that the defaults are adequate and they won't feel the need to create and pass a JSONConfig object.
 
@@ -45,9 +46,10 @@ Defaults for configuration options can also be modified by using the JSONConfigD
 
 If you are running in a JEE web tier container (Tomcat, JBoss, Glassfish, etc.) [you can permanently change most of the defaults using JNDI variables](https://github.com/billdavidson/JSONUtil/wiki/Setting-Configuration-Defaults-Using-JNDI).  See the JSONConfigDefaults class for more information.  [Most of the defaults can be viewed or modified via a JMX MBean client](https://github.com/billdavidson/JSONUtil/wiki/Viewing-and-Modifying-Configuration-Defaults-Using-a-JMX-MBean-Client) as well.
 
+There is an interface provided called JSONAble, which JSONUtil knows to use for objects that generate their own JSON.
+
 The JSONParser class will parse JSON data.  It converts Javascript objects to LinkedHashMap's with the property names being the keys.  It converts Javascript arrays to ArrayList's.  It is more permissive in the data that it accepts than the JSON standard. It allows Javascript strings with either type of quote.  It allows unquoted identifiers. It allows full Javascript numbers. It also allows ECMAScript 6 style code point escapes.  This parser should never be used as a JSON validator due to this permissiveness.
 
 Error messages in exceptions and log messages are internationalized, though the only localizations available are currently English (default) and Spanish.  If you would like to submit other localizations or correct my poor Spanish, please submit an [issue](https://github.com/billdavidson/JSONUtil/issues) for this project.
 
-Reflection is supported if you don't want to make maps.  See [Using Reflection to Encode Objects as JSON](https://github.com/billdavidson/JSONUtil/wiki/Using-Reflection-to-Encode-Objects-as-JSON) to learn how to use reflection to encode objects with less effort.
 
