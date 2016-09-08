@@ -39,7 +39,7 @@ or if you prefer in a servlet to write the JSON output directly to the ServletRe
     response.setContentType("application/json; charset=UTF-8");
     JSONUtil.toJSON(myData, response.getWriter());
 
-Reflection is supported if you don't want to make maps.  See [Using Reflection to Encode Objects as JSON](https://github.com/billdavidson/JSONUtil/wiki/Using-Reflection-to-Encode-Objects-as-JSON) to learn how to make JSONUtil use reflection to encode your objects with less effort on your part.
+Reflection is supported if you don't want to make maps.  See [Using Reflection to Encode Objects as JSON](https://github.com/billdavidson/JSONUtil/wiki/Using-Reflection-to-Encode-Objects-as-JSON) to learn how to configure JSONUtil use reflection to encode your objects with less effort on your part.
 
 Configuration options are in JSONConfig, which is an optional configuration object to control validation and encoding options.  Most of the time, most users will find that the defaults are adequate and they won't feel the need to create and pass a JSONConfig object.
 
