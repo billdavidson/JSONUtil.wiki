@@ -1,6 +1,6 @@
 You will need to have [Apache Commons Logging](http://commons.apache.org/proper/commons-logging/).  It's a logging facade so it works with other logging frameworks (the JUnit tests use Log4j2).  For building and testing, it is included as a Maven dependency in the pom.xml as well as some other dependencies for JUnit testing.
 
-Maven users should see the [Maven Central Repository](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22org.kopitubruk.util%22%20AND%20a%3A%22JSONUtil%22) page for the release that you want for XML to add to your pom.xml to include JSONUtil as a dependency.  The MCR also supports some other dependency based build tools such as Gradle, Ivy, Grape and others and provides dependency configuration information for those as well.
+Maven users should see the [Maven Central Repository](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22org.kopitubruk.util%22%20AND%20a%3A%22JSONUtil%22) page for the release that you want for XML to add to your pom.xml to include JSONUtil as a dependency.  The MCR supports some other dependency based build tools such as Gradle, Ivy, Grape and others and provides dependency configuration information for those as well.
 
 #### Example dependencies in pom.xml for Maven users using the Java 8 version of JSONUtil
     <dependency>
@@ -43,7 +43,7 @@ Reflection is supported if you don't want to make maps.  See [Using Reflection t
 
 Configuration options are in JSONConfig, which is an optional configuration object to control validation and encoding options.  Most of the time, most users will find that the defaults are adequate and they won't feel the need to create and pass a JSONConfig object.
 
-Defaults for configuration options can also be modified by using the JSONConfigDefaults class.  Keep in mind that doing so will affect the defaults for all JSONConfig objects created the same class loader, including those created by the JSONUtil.toJSON(...) methods that don't take a JSONConfig as an argument.
+Defaults for configuration options can be modified by using the JSONConfigDefaults class.  Keep in mind that doing so will affect the defaults for all JSONConfig objects created the same class loader, including those created by the JSONUtil.toJSON(...) methods that don't take a JSONConfig as an argument.
 
 If you are running in a JEE web tier container (Tomcat, JBoss, Glassfish, etc.) [you can permanently change most of the defaults using JNDI variables](https://github.com/billdavidson/JSONUtil/wiki/Setting-Configuration-Defaults-Using-JNDI).  See the JSONConfigDefaults class for more information.  [Most of the defaults can be viewed or modified via a JMX MBean client](https://github.com/billdavidson/JSONUtil/wiki/Viewing-and-Modifying-Configuration-Defaults-Using-a-JMX-MBean-Client) as well.
 
