@@ -45,7 +45,7 @@ Configuration options are in JSONConfig, which is an optional configuration obje
 
 Defaults for configuration options can be modified by using the JSONConfigDefaults class.  Keep in mind that doing so will affect the defaults for all JSONConfig objects created the same class loader, including those created by the JSONUtil.toJSON(...) methods that don't take a JSONConfig as an argument.
 
-If you are running in a JEE web tier container (Tomcat, JBoss, Glassfish, etc.) [you can permanently change most of the defaults using JNDI variables](https://github.com/billdavidson/JSONUtil/wiki/Setting-Configuration-Defaults-Using-JNDI).  See the JSONConfigDefaults class for more information.  [Most of the defaults can be viewed or modified via a JMX MBean client](https://github.com/billdavidson/JSONUtil/wiki/Viewing-and-Modifying-Configuration-Defaults-Using-a-JMX-MBean-Client) as well.
+If you are running in a JEE web tier container (Tomcat, JBoss, Glassfish, etc.) [you can permanently change most of the defaults using JNDI variables](https://github.com/billdavidson/JSONUtil/wiki/Setting-Configuration-Defaults-Using-JNDI).  See the JSONConfigDefaults class for more information.  [Most of the defaults can be viewed or modified at run time via a JMX MBean client](https://github.com/billdavidson/JSONUtil/wiki/Viewing-and-Modifying-Configuration-Defaults-Using-a-JMX-MBean-Client) as well.
 
 There is an interface provided called JSONAble, which JSONUtil knows to use for objects that generate their own JSON.
 
