@@ -19,6 +19,7 @@ Except for selective with fields, fields will only be included if they are insta
 
 The reflection code looks for JavaBeans naming convention compliant getter methods to get the values of the fields.  For example if you have a field called "foo" it will look for a parameterless method called "getFoo" to call to get the value.  If it cannot find such a method for a given field then it will attempt to access the field directly.
 
+#### Privacy/Visibility
 If you don't specify fields, then JSONConfig.setPrivacyLevel(int) sets the privacy level for including fields in the reflected output.  By default, the privacy level is set to ReflectUtil.PUBLIC which means that only fields which are public or which have a public getter method will be included.  Other levels are ReflectUtil.PROTECTED, ReflectUtil.PACKAGE and ReflectUtil.PRIVATE.  If you use ReflectUtil.PRIVATE then all non-transient instance fields will be included in the JSON output, even if they are private and do not have getters.  This method is also available in JSONConfigDefaults if you wish to set a default level other than ReflectUtil.PUBLIC.
 
 #### Field aliases.
