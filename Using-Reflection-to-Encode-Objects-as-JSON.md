@@ -24,6 +24,7 @@ If you don't specify fields, then JSONConfig.setPrivacyLevel(int) sets the priva
 #### Field aliases.
 Fields can be aliased in the JSON output.  For example, if you want a field called "foo" in the object to be called "bar" in the JSON output, you can use an alias.  This uses the same basic mechanism as selective with fields.  You set an alias Map in a JSONReflectedClass object which wraps the class you want reflected.  You can do this with either the constructor or with a setter.
 
+#### Security.
 Be mindful of sensitive or security related data that you might have in your objects that could end up in your JSON.  That sort of data is a bit more obvious when you're packing maps and can easily be forgotten when using reflection.
 
 ### Selective Reflection Example
