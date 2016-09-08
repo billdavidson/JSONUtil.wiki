@@ -7,13 +7,13 @@ Maven users should see the [Maven Central Repository](http://search.maven.org/#s
         <groupId>commons-logging</groupId>
         <artifactId>commons-logging</artifactId>
         <version>1.2</version>
-        <scope>provided</scope>
+        <scope>compile</scope>
     </dependency>
     <dependency>
         <groupId>org.kopitubruk.util</groupId>
         <artifactId>JSONUtil</artifactId>
         <version>1.9.3</version>
-        <scope>provided</scope>
+        <scope>compile</scope>
     </dependency>
 
 If you are using Java 7, then the above version would be 1.9.3-java7.  Java 6 and Java 5 are done similarly.
