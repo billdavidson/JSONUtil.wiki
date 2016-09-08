@@ -15,7 +15,7 @@ In that file you should put a Context tag for your app.  Within that tag you sho
        <Environment name="org/kopitubruk/util/json/registerMBean" type="java.lang.Boolean" value="false" override="false" />
     </Context>
 
-Because the appName tends to remain consistent across all deployments, it might be preferable to put it into your webapp's web.xml.  This should work with all JEE web tier containers.  There is a different syntax for adding context environment variables in web.xml:
+Because the appName tends to remain consistent across all deployments, it might be preferable to put it into your webapp's web.xml.  This should work with all JEE web tier containers.  There is a different syntax for adding environment variables in web.xml:
 
     <env-entry>
       <env-entry-name>org/kopitubruk/util/json/appName</env-entry-name>
