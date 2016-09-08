@@ -18,7 +18,7 @@ Maven users should see the [Maven Central Repository](http://search.maven.org/#s
 
 If you are using Java 7, then the above version would be 1.9.3-java7.  Java 6 and Java 5 are done similarly.
 
-If you are not using Maven or another tool that downloads dependencies automatically, then you will have to download the [jar file for the library](http://commons.apache.org/proper/commons-logging/download_logging.cgi) and place it in your runtime classpath.  The same goes for the JSONUtil jar file, which is available from the [releases](https://github.com/billdavidson/JSONUtil/releases) page.  For webapps, the place to put these jars is typically in the webapp's top level WEB-INF/lib directory.
+If you are not using Maven or another tool that downloads dependencies automatically, then you will have to download the [jar file for the library](http://commons.apache.org/proper/commons-logging/download_logging.cgi) and place it in your runtime classpath.  The same goes for the JSONUtil jar file, which is available from the [releases](https://github.com/billdavidson/JSONUtil/releases) page.  For webapps, the place to put these jars is typically in the webapp's /WEB-INF/lib directory.
 
 The [API page in the Javadoc](http://kopitubruk.org/JSONUtil/javadoc) for the JSONUtil class will tell you most of what you need to know.  You send top level objects such as Maps to a static toJSON method and it returns a JSON string or writes JSON to an object that you provide that extends the abstract class java.io.Writer.
 
