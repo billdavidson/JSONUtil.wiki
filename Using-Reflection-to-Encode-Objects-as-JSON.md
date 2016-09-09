@@ -1,6 +1,6 @@
 As of the 1.9 release, JSONUtil no longer requires you to put object data into Maps if you do not wish to do so.  You can send your objects directly to JSONUtil and it can examine your objects using Java's reflection API to generate the JSON automatically.  Reflection is not enabled by default.  If you do not enable reflection then unrecognized objects will continue to have their toString() method called and the value encoded as a normal String.
 
-Fields can be selected by privacy level or by name.  Field names can be aliases in the JSON output.
+Fields can be selected by privacy level or by name.  Field names can be aliased in the JSON output.
 
 Internally, reflected classes are converted to Maps with the attribute names being the keys and their values becoming the values in the Map.  These Maps are traversed like any other Map.
 
