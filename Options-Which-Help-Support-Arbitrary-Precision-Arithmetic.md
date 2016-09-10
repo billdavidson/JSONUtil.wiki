@@ -2,7 +2,7 @@ Javascript stores all numbers as 64-bit floating point but there are several Jav
 
 JSONConfig/JSONConfigDefaults have some options to help support arbitrary precision arithmetic.
 
-setPreciseNumbers(true) will cause numbers which would lose precision in 64-bit floating point to be surrounded by quotes in the generated JSON.  This allows you to send the string to arbitrary precision arithmetic package using full original precision.
+setPreciseNumbers(true) will cause numbers which would lose precision in 64-bit floating point to be surrounded by quotes in the generated JSON.  This allows you to use the string with an arbitrary precision arithmetic package using full original precision.
 
 setEncodeNumericStringsAsNumbers(true) when used with JSONParser will cause it to look at string values and to see if they look like either integer or floating point numbers.  If they do, then it will parse them.
 
