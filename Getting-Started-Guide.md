@@ -12,11 +12,11 @@ Maven users should see the [Maven Central Repository](http://search.maven.org/#s
     <dependency>
         <groupId>org.kopitubruk.util</groupId>
         <artifactId>JSONUtil</artifactId>
-        <version>1.10.0</version>
+        <version>1.10.1</version>
         <scope>compile</scope>
     </dependency>
 
-If you are using Java 7, then the above version would be 1.10.0-java7.  Java 6 and Java 5 are done similarly.
+If you are using Java 7, then the above version would be 1.10.1-java7.  Java 6 and Java 5 are done similarly.
 
 If you are not using Maven or another tool that downloads dependencies automatically, then you will have to download the [jar file for the library](http://commons.apache.org/proper/commons-logging/download_logging.cgi) and place it in your runtime classpath.  The same goes for the JSONUtil jar file, which is available from the [releases](https://github.com/billdavidson/JSONUtil/releases) page.  For webapps, the place to put these jars is typically in the webapp's /WEB-INF/lib directory.
 
