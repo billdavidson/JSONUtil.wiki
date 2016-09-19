@@ -14,4 +14,4 @@ Reflection is expensive, though it's not too bad with JSONUtil.setCacheReflectio
 #### Non-Defaults That Can Slow Things Down
 Escaping all surrogates or all non-ASCII can involve a lot of escaping.  Escaping is expensive.
 
-Escaping bad identifier code points will also slow things down.
+Escaping bad identifier code points will also slow things down, even if it doesn't have to do any actual escaping because even the checking is expensive.
