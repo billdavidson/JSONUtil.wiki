@@ -1,4 +1,4 @@
-#### Changing Defaults for Better Performance
+#### Changing From Default Values for Better Performance
 **JSONConfig.setValidatePropertyNames(false)** will disable property name validation, saving you a complex regular expression check on every field in every object.
 
 **JSONConfig.setDetectDataStructureLoops(false)** will disable data structure loop checks.  It's not very expensive but it's more than zero.  It's unnecessary if you have no nested objects or if you know for a fact that you have no loops, which most good coders do know.
