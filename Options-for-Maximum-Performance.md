@@ -17,4 +17,6 @@ Escaping all surrogates or all non-ASCII can involve a lot of escaping.  Escapin
 Escaping bad identifier code points will also slow things down, even if it doesn't have to do any actual escaping because even the checking is expensive.
 
 #### Other
-JSONConfig objects are not thread safe so they should never be shared between threads but as long as you always use them in a single thread, you can improve performance slightly by always sending an explicit JSONConfig to JSONUtil.toJSON(*) and reusing them within a single thread.  Due to synchronization in JSONConfigDefaults, it is slightly quicker to clone a JSONConfig object than it is to create a new one, especially if there are a lot of threads creating JSONConfig objects because only one thread at a time can create one from scratch.
+JSONConfig objects are not thread safe so they should never be shared between threads but as long as you always use them in a single thread, you can improve performance slightly by always sending an explicit JSONConfig to JSONUtil.toJSON(*) and reusing them within a single thread.
+
+Due to synchronization in JSONConfigDefaults, it is slightly quicker to clone a JSONConfig object than it is to create a new one, especially if there are a lot of threads creating JSONConfig objects because only one thread at a time can create one from scratch.
